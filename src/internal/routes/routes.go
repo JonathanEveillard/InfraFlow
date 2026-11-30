@@ -29,6 +29,7 @@ func RegisterRoutes(se *core.ServeEvent) {
 	authGroup:= se.Router.Group("/api/auth")
 	authGroup.POST("/login", auth.Login)
 	authGroup.GET("/me", auth.Me).Bind(apis.RequireAuth())
+	
 
 	// Grouped protected routes
 	api := se.Router.Group("/api/v1")
