@@ -4,9 +4,19 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"time"
 
 	"github.com/joho/godotenv"
 )
+
+type Config struct {
+	BaseURL string
+	TokenID string
+	TokenSecret string
+	InsecureSkipVerify bool
+	CACertPEM string
+	Timeout time.Duration
+}
 
 func LoadEnv() {
 	dir, err := os.Getwd()
