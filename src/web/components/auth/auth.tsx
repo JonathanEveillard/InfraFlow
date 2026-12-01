@@ -10,7 +10,7 @@ interface AuthProps {
 export default function Auth({ isAuth, onLoginSuccess }: AuthProps) {
   const navigate = useNavigate();
   const [form, setForm] = useState({
-    username: "",
+    email: "",
     password: ""
   });
   const [error, setError] = useState<string | null>(null);
@@ -27,8 +27,8 @@ export default function Auth({ isAuth, onLoginSuccess }: AuthProps) {
     e.preventDefault();
     setError(null);
 
-    if (!form.username.trim() || !form.password.trim()) {
-      setError("Please enter both a username and password.");
+    if (!form.email.trim() || !form.password.trim()) {
+      setError("Please enter both an email and password.");
       return;
     }
 
@@ -58,11 +58,13 @@ export default function Auth({ isAuth, onLoginSuccess }: AuthProps) {
           </p>
         )}
 
-        <label htmlFor="username">Username</label>
+        <label htmlFor="email">Email</label>
         <input
-          id="username"
-          name="username"
-          value={form.username}
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          value={form.email}
           onChange={handleChange}
           disabled={isLoading}
         />

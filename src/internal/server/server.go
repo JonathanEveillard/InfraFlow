@@ -7,11 +7,9 @@ import (
     "infraflow/src/internal/routes"
 )
 
-// Initializes Pocket Base
 func InitPocketBase(){
 	app := pocketbase.New()
 
-    // Routes
     app.OnServe().BindFunc(func(se *core.ServeEvent) error {
         routes.RegisterRoutes(se)
         return se.Next()

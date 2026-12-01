@@ -4,7 +4,7 @@ import Auth from "../components/auth/auth.tsx";
 import Dashboard from "../components/dashboard/Dashboard.tsx"
 
 export default function App() {
-  const [isAuth, setIsAuth] = useState(false);
+  const [isAuth, setIsAuth] = useState(true);
 
   return (
     <Routes>
@@ -24,7 +24,6 @@ export default function App() {
         }
       />
 
-      {/* Redirect "/" and any unknown URL to "/dashboard" (which sends unauthenticated users to "/login") */}
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
   );

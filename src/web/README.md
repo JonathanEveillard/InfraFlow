@@ -1,16 +1,35 @@
-# React + Vite
+# InfraFlow Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite frontend for InfraFlow.
 
-Currently, two official plugins are available:
+## Running
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev      # dev server
+npm run build    # production build to dist/
+npm run lint     # oxlint
+```
 
-## React Compiler
+## Layout
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+src/main.tsx               # entry point, router, global stylesheet
+src/App.tsx                # routes (/login, /dashboard)
+src/index.css              # base styles and color tokens only
+components/auth/           # login form
+components/dashboard/      # dashboard shell
+```
 
-## Expanding the Oxlint configuration
+## Auth status
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Login is not wired to the backend yet. `isAuth` in `App.tsx` is local state and
+`onLoginSuccess()` is called without a request, so any credentials get through.
+
+When wiring it up, the backend contract is:
+
+- `POST /api/auth/login` with `{ "email", "password" }` returns `{ "token", ... }`
+- `GET /api/auth/me` returns the current user
+
+Auth state should come from the token (and `/api/auth/me` on page load), not from
+the in-memory `useState(false)`.

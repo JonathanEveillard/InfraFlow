@@ -1,5 +1,5 @@
-
 import { useNavigate } from "react-router-dom";
+import "./Dashboard.css";
 
 interface DashboardProps {
   username?: string;
@@ -17,7 +17,7 @@ export default function Dashboard({ username = "User", onLogout }: DashboardProp
   return (
     <div className="dashboard-layout">
       <aside className="sidebar">
-        <div className="sidebar-brand">MyApp</div>
+        <div className="sidebar-brand">InfraFlow</div>
         <nav className="sidebar-nav">
           <a href="#overview" className="nav-item active">Overview</a>
           <a href="#analytics" className="nav-item">Analytics</a>
